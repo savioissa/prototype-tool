@@ -1,17 +1,26 @@
 {
   "name": "iclass",
+<<<<<<< HEAD
   "owner": {
     "name": "IClass · Design"
   },
   "metadata": {
     "description": "Plugins do time de design IClass."
   },
+=======
+  "owner": { "name": "IClass · Design" },
+>>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
   "plugins": [
     {
       "name": "iclass-prototipacao",
       "source": "./iclass-prototipacao",
+<<<<<<< HEAD
       "description": "Monta projetos de protótipo IClass e documenta o produto com subagentes (entidades, regras e QA).",
       "version": "0.2.0"
+=======
+      "description": "Monta projetos de protótipo IClass: Angular 17 + PrimeNG + ngx-translate e o prototipador.",
+      "version": "0.1.0"
+>>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
     }
   ]
 }

@@ -9,6 +9,10 @@
   "planilha": {
     "arquivo": "src/app/prototipador/entrada/tags.csv",
     "colunaChave": "Tag"
+<<<<<<< HEAD
   },
   "produto": { "entidades": "produto/entidades.md" }
+=======
+  }
+>>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
 }

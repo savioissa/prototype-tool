@@ -44,5 +44,52 @@ Thumbs.db
 # Prototipador: saída do gerador
 /src/app/prototipador/gerado/
 
+<<<<<<< HEAD
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Prototipador: saída do gerador
+/src/app/prototipador/gerado/
+
+=======
+>>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
 # Plugin: dependências instaladas por engano na fonte do esqueleto
 /plugin/esqueleto/node_modules/

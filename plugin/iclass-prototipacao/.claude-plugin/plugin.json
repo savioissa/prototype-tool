@@ -1,8 +1,14 @@
 {
   "name": "iclass-prototipacao",
+<<<<<<< HEAD
   "version": "0.2.0",
   "description": "Monta projetos de protótipo IClass (Angular 17 + PrimeNG + ngx-translate com o prototipador) e documenta o produto com subagentes: modelo de entidades, regras e cenários de QA.",
   "author": {
     "name": "Sávio Barbosa"
   }
+=======
+  "version": "0.1.0",
+  "description": "Monta projetos de protótipo IClass: Angular 17 + PrimeNG + ngx-translate e o prototipador (moldura, área de teste, dados e traduções).",
+  "author": { "name": "Sávio Barbosa" }
+>>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
 }

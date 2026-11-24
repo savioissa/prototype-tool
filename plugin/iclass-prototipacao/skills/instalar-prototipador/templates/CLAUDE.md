@@ -59,6 +59,7 @@ O CSV exportado da planilha fica em `src/app/prototipador/entrada/tags.csv`. Se
 `planilha.origem` estiver configurado no `prototipador.config.json`, `npm start` copia a versão
 mais nova de lá automaticamente.
 
+<<<<<<< HEAD
 ## Documentação de produto (`produto/`)
 
 Três subagentes do plugin `iclass-prototipacao` documentam o que a casca (as telas em
@@ -116,6 +117,8 @@ bloco de trechos. Pergunta sem resposta continua como pendência; não insista n
 | `/iclass-prototipacao:qa <entidade>` | Gera os cenários de QA e conduz as pendências |
 | `/iclass-prototipacao:documentar <entidade>` | Entidades → regras → QA, em sequência |
 
+=======
+>>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
 ## Como trabalhar
 
 - Escreva código, comentários e mensagens em português; nomes de classes e arquivos seguem o

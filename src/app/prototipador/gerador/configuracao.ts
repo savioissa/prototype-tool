@@ -15,6 +15,7 @@ export interface Configuracao {
    * na máquina de quem prototipa; `npm run proto:planilha` copia de `origem` para `arquivo`.
    */
   planilha: { arquivo: string; colunaChave: string; origem?: string };
+<<<<<<< HEAD
   /**
    * Documentação de produto mantida pelos agentes do plugin. Opcional:
    * sem o campo, vale `produto/entidades.md`.
@@ -27,6 +28,8 @@ export const ENTIDADES_PADRAO = 'produto/entidades.md';
 /** Caminho (relativo à raiz) do modelo de entidades confirmado. */
 export function arquivoDeEntidades(config: Configuracao): string {
   return config.produto?.entidades ?? ENTIDADES_PADRAO;
+=======
+>>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
 }
 
 export const ARQUIVO_CONFIGURACAO = 'prototipador.config.json';

@@ -18,9 +18,13 @@ nos dois checkpoints.
 | 4. Validação | dentro da `instalar-prototipador` | Build, testes do gerador e regras de isolamento conferidos |
 | **Checkpoint final** | esta skill | Relatório e roteiro de conferência |
 
+<<<<<<< HEAD
 Todo projeto já nasce com a documentação de produto: o `CLAUDE.md` instalado ensina o agente
 principal a usar os subagentes do plugin (`modelo-entidades`, `regras-contexto` e `qa-bdd`),
 que mantêm `produto/`. Não há etapa extra para isso.
+=======
+A fase 2 (agentes e documentação de interface) é outra skill e não roda aqui.
+>>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
 
 ## Com quem você está falando
 
@@ -129,8 +133,12 @@ Entregue um relatório curto neste formato:
 
 ### Próximos passos
 - Crie a primeira tela em `src/app/telas/`
+<<<<<<< HEAD
 - Com a tela pronta, documente a entidade: `/iclass-prototipacao:documentar <entidade>`
   (modelo de entidades, regras e cenários de QA em `produto/`; o modelo aparece na aba Dados)
+=======
+- Fase 2 (agentes e documentação de interface): skill própria, ainda não disponível
+>>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
 ```
 
 Termine aí. Não comece a criar telas.
