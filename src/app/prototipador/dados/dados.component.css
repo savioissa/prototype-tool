@@ -187,3 +187,15 @@
 .proto-dados__traco--tracejado {
   border-top-style: dashed;
 }
+
+.proto-dados__resumo--documento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.proto-dados__resumo--documento code {
+  font-size: 0.8125rem;
+}

@@ -1,0 +1,156 @@
+# app-branch-repository-picker
+
+### Aplicação
+Campo obrigatório "Repositório" do painel Adicionar repositório. O usuário escolhe um
+repositório do catálogo (todos os repositórios do sistema de um tipo). Sem escolha, o campo
+é uma área clicável que abre, no lugar dela, a lista de repositórios do tipo escolhido, com
+filtro e paginação. Com um repositório escolhido, o campo mostra só o card dele, com as ações
+Alterar e Remover.
+
+### Componentização
+| Componente                      | Tipo    | Onde é usado                                                                                      |
+| ------------------------------- | ------- | ------------------------------------------------------------------------------------------------- |
+| `app-branch-repository-filter`  | Interno | Painel de filtro com o tipo fixo, quando a lista está aberta e o filtro ligado (`app-branch-repository-filter.md`) |
+| `app-branch-repository-card`    | Interno | Uso Escolha: um por repositório da página atual; uso Escolhido: o repositório escolhido, com a lista fechada; skeleton: três durante a carga (`app-branch-repository-card.md`) |
+| `p-dropdown`                    | Externo | Seletor de tipo                                                                                   |
+| `p-button`                      | Externo | Alterar, Remover, Filtrar, Atualizar, Tentar novamente e Fechar                                   |
+| `p-paginator`                   | Externo | Paginação da lista                                                                                |
+
+### Elementos
+
+#### Rótulo "Repositório"
+- **Tag:** `iclass.generic.label.repository`
+- **CSS:** `.t-label-field` (globais) e `.pick-field__label`; seguido de um asterisco vermelho (`.pick-field__required`), oculto para leitores de tela.
+- **Regras:** o asterisco indica que o campo é obrigatório para salvar.
+
+#### Seletor de tipo
+- **Tag:** rótulo `iclass.generic.label.repository-type`; opções Equipe `portal.generic.label.team`, Credenciada `third.party`, Armazém `iclass.generic.label.warehouse`, Oficina `portal.generic.label.workshop` e Cluster `iclass.generic.label.cluster`, nesta ordem.
+- **Componente:** `p-dropdown`; a lista de opções abre sobre a página.
+- **CSS:** `.pick-field__type`, `.pick-field__type-divider`, `.pick-field__type-label` e `.pick-field__type-select`; logo à direita do rótulo "Repositório", separado dele por um traço vertical.
+- **Comportamento:** ao trocar o tipo, o filtro é limpo e a lista recarrega com os repositórios do novo tipo, na página 1.
+- **Regras:** só aparece com a lista aberta. Começa em Equipe. O tipo escolhido continua o mesmo ao fechar e reabrir a lista.
+
+#### Botão "Alterar"
+- **Tag:** `portal.generic.button.change`
+- **Componente:** `p-button`, do tipo texto
+- **CSS:** `btn--md` (globais) e `.pick-field__action`; 28px de altura, fonte de 14px.
+- **Comportamento:** ao clicar, reabre a lista no lugar do card. O repositório escolhido continua valendo até outro ser escolhido.
+- **Regras:** só aparece com um repositório escolhido e a lista fechada; fica à direita, na linha do rótulo.
+
+#### Botão "Remover"
+- **Tag:** `iclass.generic.button.remove`
+- **Componente:** `p-button`, do tipo texto
+- **CSS:** `btn--md btn--danger btn--text` (globais) e `.pick-field__action`; 28px de altura, fonte de 14px.
+- **Comportamento:** ao clicar, desfaz a escolha; o campo volta a ser a área clicável.
+- **Regras:** só aparece com um repositório escolhido e a lista fechada, à direita de "Alterar".
+
+#### Área clicável "Selecionar repositório"
+- **Tag:** `iclass.generic.label.select-repository`
+- **Ícone:** `pi pi-plus`, antes do texto
+- **CSS:** `.pick-area`: 72px de altura, borda tracejada, texto azul centralizado.
+- **Comportamento:** ao clicar (ou com Enter/Espaço pelo teclado), abre a lista no lugar da área.
+- **Regras:** só aparece sem repositório escolhido e com a lista fechada.
+
+#### Título da lista "Selecionar repositório"
+- **Tag:** `iclass.generic.label.select-repository`
+- **CSS:** `.pick-section__title`
+
+#### Botão "Filtrar"
+- **Tag:** — (só ícone)
+- **Componente:** `p-button`
+- **Ícone:** `pi pi-filter`
+- **CSS:** `btn--md btn--neutral` (globais)
+- **Comportamento:** ao clicar, abre ou fecha o painel de filtro.
+- **Regras:** com o painel aberto, o botão fica destacado (`is-active`, globais).
+
+#### Botão "Atualizar"
+- **Tag:** — (só ícone)
+- **Componente:** `p-button`
+- **Ícone:** `pi pi-refresh`
+- **CSS:** `btn--md btn--neutral` (globais)
+- **Comportamento:** ao clicar, recarrega a lista do tipo escolhido, aplicando o filtro preenchido no painel.
+- **Regras:** desabilitado durante a carga.
+
+#### Coluna de cards
+- **Componente:** `app-branch-repository-card` (uso Escolha), um por repositório da página atual
+- **CSS:** `.list-stack` (globais); 10px entre cards.
+- **Regras:** a lista traz todos os repositórios do sistema do tipo escolhido, inclusive os que já estão vinculados à filial. A ordem é fixa, crescente, pelo campo de nome do tipo: Técnico (Equipe), Nome (Credenciada e Cluster) e Descrição (Armazém e Oficina). Não há painel de ordenação.
+- **Origem do dado:** `--`
+
+#### Botão "Tentar novamente"
+- **Tag:** `portal.generic.button.try-again`
+- **Componente:** `p-button`
+- **Ícone:** `pi pi-refresh`
+- **CSS:** `btn--md btn--secondary` (globais)
+- **Comportamento:** ao clicar, recarrega a lista.
+- **Regras:** só aparece no estado Erro.
+
+#### Botão "Fechar"
+- **Tag:** `portal.generic.button.close`
+- **Componente:** `p-button`
+- **CSS:** `btn--md btn--neutral` (globais)
+- **Comportamento:** ao clicar, fecha a lista sem mudar a escolha: volta ao card escolhido ou à área clicável.
+- **Regras:** aparece sempre que a lista está aberta, em qualquer estado.
+
+#### Paginador
+- **Componente:** `p-paginator`
+- **CSS:** `paginator--md` (globais); sem borda nem respiro próprio, na linha do botão "Fechar".
+- **Comportamento:** ao trocar de página, mostra os cards da página escolhida.
+- **Regras:** 3 cards por página. Só aparece com a lista carregada e mais de 3 resultados. Controles primeira, anterior, até 5 números de página, próxima e última. Volta à página 1 a cada carga. O total é a quantidade de repositórios depois do filtro.
+
+#### Card do repositório escolhido
+- **Componente:** `app-branch-repository-card` (uso Escolhido)
+- **Regras:** só aparece com um repositório escolhido e a lista fechada, no lugar da área clicável.
+
+### Layout
+O campo é uma coluna, com 6px entre as partes:
+
+1. **Linha do rótulo (mínimo de 32px de altura):** rótulo "Repositório" à esquerda. Com a
+   lista aberta, o seletor de tipo vem logo à direita do rótulo, depois de um traço vertical.
+   Com um repositório escolhido e a lista fechada, "Alterar" e "Remover" ficam na ponta
+   direita.
+2. **Corpo:** uma destas três formas:
+   - **área clicável**, na largura toda;
+   - **lista aberta**, num bloco azul-claro com borda e cantos arredondados, com 12px entre
+     as partes: cabeçalho (título à esquerda; Filtrar e Atualizar à direita), painel de
+     filtro (quando ligado), cards ou mensagem de estado, e rodapé ("Fechar" à esquerda e o
+     paginador à direita, na mesma linha);
+   - **card do repositório escolhido**, na largura toda.
+
+### Estados
+| Estado                     | Quando                                                          | O que deve ser exibido                                                                                                     |
+| -------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Sem escolha                | Nenhum repositório escolhido e lista fechada (estado inicial)   | Área clicável "Selecionar repositório"                                                                                     |
+| Com escolha                | Repositório escolhido e lista fechada                           | Card do repositório escolhido; "Alterar" e "Remover" na linha do rótulo                                                    |
+| Carregando                 | Lista aberta, durante a carga                                   | Três cards em skeleton, com `aria-busy`; Atualizar desabilitado; sem paginador                                             |
+| Com resultados             | Carga concluída e ao menos um repositório depois do filtro      | Cards da página atual e, com mais de 3 resultados, o paginador                                                             |
+| Vazio (sem cadastro)       | Nenhum repositório do tipo no catálogo                          | Ícone `pi pi-folder-open` e `iclass.generic.label.no-repository-of-type-registered`, centralizados                         |
+| Sem resultado (com filtro) | Há repositórios do tipo, há filtro ativo e nenhum atende        | Ícone `pi pi-search` e `portal.generic.results-not-found`, centralizados                                                   |
+| Erro                       | A carga falhou                                                  | Ícone `pi pi-exclamation-circle` em vermelho, `iclass.generic.label.could-not-load-repositories` e o botão "Tentar novamente" |
+| Com filtro ativo           | Algum campo do filtro aplicado preenchido                       | Ver `app-branch-repository-filter.md` › Estados; com o painel fechado, nada indica o filtro                          |
+
+### Comportamentos
+- **Dado** a lista nunca aberta, **quando** o usuário abre a lista pela primeira vez
+  (área clicável ou "Alterar"), **então** a lista do tipo Equipe é carregada. Nas aberturas
+  seguintes, a lista volta como estava, sem recarregar.
+- **Dado** um repositório escolhido, **quando** o usuário reabre a lista com "Alterar" e
+  fecha com "Fechar" sem escolher outro, **então** o repositório escolhido continua o mesmo.
+- **Dado** um filtro preenchido no painel, **quando** o usuário clica em "Atualizar",
+  "Tentar novamente" ou troca o tipo, **então** a lista recarrega; o filtro do painel passa a
+  valer (vazio, no caso da troca de tipo) e a lista volta à página 1.
+
+### CSS
+As classes do campo (`.pick-field*`, `.pick-area`, `.pick-section*`) são as mesmas de
+`app-branch-stock-partition-picker.md` › CSS. Só o seletor de tipo é próprio deste
+componente:
+
+| Classe                                       | Definição                                                                                                       |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| .pick-field__type                            | display: flex;<br>align-items: center;<br>gap: 8px;                                                              |
+| .pick-field__type-divider                    | width: 1px;<br>height: 16px;<br>margin: 0 4px;<br>background: #D1D5DB;                                           |
+| .pick-field__type-label                      | font: var(--secondary-md);<br>color: #6B7280;<br>white-space: nowrap;                                            |
+| .pick-field__type-select.p-dropdown          | min-width: 140px;<br>height: 28px;<br>align-items: center;<br>border-color: #D9DCE1;<br>border-radius: 6px;<br>background: #FFFFFF; |
+| .pick-field__type-select.p-dropdown:not(.p-disabled):hover | border-color: #C2C6CE;                                                                              |
+| .pick-field__type-select .p-dropdown-label   | padding: 0 10px;<br>font: var(--secondary-md);<br>color: #1F2937;                                                |
+| .pick-field__type-select .p-dropdown-trigger | width: 30px;<br>color: #6B7280;                                                                                  |
+| .pick-field__type-select .p-dropdown-trigger .p-icon | width: 12px;<br>height: 12px;                                                                            |

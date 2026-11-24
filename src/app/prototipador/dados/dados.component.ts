@@ -1,12 +1,15 @@
 import { AfterViewInit, Component, ElementRef, ViewChild, signal } from '@angular/core';
 
 import { SCHEMA } from '../gerado/schema.gerado';
-import { textoDoDiagrama } from './diagrama';
+import { CONFIRMADO, textoDoDiagrama } from './diagrama';
 
 const ZOOM_MINIMO = 0.2;
 const ZOOM_MAXIMO = 3;
 
-/** Aba Dados: diagrama de entidades e relacionamentos inferido das telas. Somente leitura. */
+/**
+ * Aba Dados: diagrama de entidades e relacionamentos inferido das telas e, quando existe,
+ * completado pelo modelo confirmado em produto/entidades.md. Somente leitura.
+ */
 @Component({
   selector: 'proto-dados',
   standalone: true,
@@ -15,7 +18,10 @@ const ZOOM_MAXIMO = 3;
 })
 export class DadosComponent implements AfterViewInit {
   protected readonly schema = SCHEMA;
+  protected readonly marcaConfirmado = CONFIRMADO;
   protected readonly confirmados = SCHEMA.relacionamentos.filter((r) => r.confianca === 'alta').length;
+  /** Resumo de produto/entidades.md (modelo confirmado pelo usuário); null sem o arquivo. */
+  protected readonly documento = SCHEMA.documento ?? null;
   protected readonly carregando = signal(SCHEMA.entidades.length > 0);
   protected readonly erro = signal<string | null>(null);
   protected readonly avisosAbertos = signal(false);

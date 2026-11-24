@@ -50,6 +50,21 @@ export interface ComponenteRegistrado {
 
 export type TipoObservado = 'texto' | 'numero' | 'booleano' | 'data';
 
+/** De onde veio uma entidade ou atributo: dos mocks, de produto/entidades.md ou dos dois. */
+export type OrigemDoModelo = 'mocks' | 'documento' | 'ambos';
+
+/** O que produto/entidades.md registra sobre um atributo (confirmado pelo usuário). */
+export interface AtributoConfirmado {
+  /** Como está no documento: "texto", "número inteiro", "enum", "referência → company"... */
+  tipo: string;
+  formato: string | null;
+  obrigatorio: 'sim' | 'não' | 'pendente';
+  limites: string | null;
+  valores: string[];
+  /** Alguma célula do atributo tem ⚠ (ainda depende de resposta do usuário). */
+  pendente: boolean;
+}
+
 export interface Atributo {
   nome: string;
   tipos: TipoObservado[];
@@ -58,6 +73,10 @@ export interface Atributo {
   opcional: boolean;
   exemplo: string | null;
   marca: 'PK' | 'FK' | null;
+  /** Presente quando o atributo está em produto/entidades.md. */
+  confirmado?: AtributoConfirmado;
+  /** Só aparece quando existe produto/entidades.md. */
+  origem?: OrigemDoModelo;
 }
 
 export interface Entidade {
@@ -65,6 +84,10 @@ export interface Entidade {
   origens: { arquivo: string; exportacao: string }[];
   registros: number;
   atributos: Atributo[];
+  /** Só aparece quando existe produto/entidades.md. */
+  origem?: OrigemDoModelo;
+  /** Nome da entidade em produto/entidades.md, quando difere do nome deduzido (ex.: `branch` × `Branch`). */
+  nomeNoDocumento?: string;
 }
 
 export interface Relacionamento {
@@ -72,15 +95,34 @@ export interface Relacionamento {
   para: string;
   cardinalidade: '1:1' | '1:N' | 'N:1' | 'N:N';
   // agrupamento: dados guardados por chave de outra entidade (ex.: almoxarifados por código da filial)
-  regra: 'aninhado' | 'listaAninhada' | 'referencia' | 'listaDeReferencias' | 'agrupamento';
+  // documento: só existe em produto/entidades.md (os mocks não mostram)
+  regra: 'aninhado' | 'listaAninhada' | 'referencia' | 'listaDeReferencias' | 'agrupamento' | 'documento';
   campo: string;
   confianca: 'alta' | 'baixa';
+  /** Registrado em produto/entidades.md (confirmado pelo usuário). */
+  confirmado?: boolean;
+  /** Descrição do documento, quando houver. */
+  descricao?: string;
+  /** Marcado com ⚠ no documento. */
+  pendente?: boolean;
+}
+
+/** Resumo de produto/entidades.md, quando o arquivo existe. */
+export interface DocumentoDoModelo {
+  arquivo: string;
+  atualizadoEm: string | null;
+  entidades: number;
+  relacionamentos: number;
+  /** Linhas da tabela de Pendências do documento. */
+  pendencias: number;
 }
 
 export interface SchemaGerado {
   entidades: Entidade[];
   relacionamentos: Relacionamento[];
   avisos: string[];
+  /** null quando não existe produto/entidades.md. */
+  documento?: DocumentoDoModelo | null;
 }
 
 // ---------- Tags ----------

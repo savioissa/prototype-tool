@@ -4,6 +4,7 @@ import type { CompilerOptions } from 'ts-morph';
 import type { SchemaGerado, TagsGeradas } from '../modelo/tipos';
 import { LeituraDeComponentes, lerComponentes } from './componentes/ler-componentes';
 import { lerDados } from './dados/ler-dados';
+import { lerModeloConfirmado, mesclarModeloConfirmado } from './dados/modelo-confirmado';
 import { PASTA_PROTOTIPADOR, Telas, abrirTelas } from './projeto';
 import { lerTags } from './traducoes/ler-tags';
 import { Configuracao, lerConfiguracao } from './configuracao';
@@ -56,6 +57,12 @@ export function gerar(raiz: string, opcoes: OpcoesDeGeracao = {}): Resumo {
     schema = lerDados(raiz, configuracao, telas);
   } catch (erro) {
     schema = { entidades: [], relacionamentos: [], avisos: [falha('os dados', erro)] };
+  }
+  // Modelo confirmado pelo usuário (produto/entidades.md, mantido pelo agente modelo-entidades).
+  try {
+    schema = mesclarModeloConfirmado(schema, lerModeloConfirmado(raiz, configuracao));
+  } catch (erro) {
+    schema = { ...schema, avisos: [...schema.avisos, falha('o modelo de entidades confirmado', erro)] };
   }
 
   let tags: TagsGeradas;

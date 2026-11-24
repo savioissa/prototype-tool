@@ -3,13 +3,14 @@ import { resolve } from 'node:path';
 import chokidar from 'chokidar';
 
 import { PASTA_PROTOTIPADOR } from './projeto';
-import { ARQUIVO_CONFIGURACAO, lerConfiguracao } from './configuracao';
+import { ARQUIVO_CONFIGURACAO, arquivoDeEntidades, lerConfiguracao } from './configuracao';
 
 const ESPERA_MS = 300;
 
 /**
- * Vigia telas, i18n, planilha e configuração. Após 300ms sem alterações, roda uma geração
- * completa num processo filho, para que os mocks sejam recarregados do zero.
+ * Vigia telas, i18n, planilha, modelo de entidades confirmado e configuração. Após 300ms sem
+ * alterações, roda uma geração completa num processo filho, para que os mocks sejam
+ * recarregados do zero.
  */
 export function observar(raiz: string, arquivoPrincipal: string): void {
   const configuracao = lerConfiguracao(raiz);
@@ -17,6 +18,7 @@ export function observar(raiz: string, arquivoPrincipal: string): void {
     configuracao.pastaTelas,
     configuracao.i18n.pasta,
     configuracao.planilha.arquivo,
+    arquivoDeEntidades(configuracao),
     ARQUIVO_CONFIGURACAO,
   ].map((alvo) => resolve(raiz, alvo));
 

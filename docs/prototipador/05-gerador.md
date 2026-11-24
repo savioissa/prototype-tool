@@ -8,7 +8,7 @@ TypeScript; não faz parte do bundle da aplicação.
 | Arquivo gerado | Conteúdo | Usado por |
 |---|---|---|
 | `gerado/componentes.gerado.ts` | Registro de componentes: inputs, outputs, filhos, importação | Área de teste; cálculo da tela atual |
-| `gerado/schema.gerado.ts` | Entidades, atributos e relacionamentos inferidos | Dados |
+| `gerado/schema.gerado.ts` | Entidades, atributos e relacionamentos inferidos, mesclados com `produto/entidades.md` quando existe | Dados |
 | `gerado/tags.gerado.ts` | Tags usadas, textos, status e contextos | Traduções |
 
 ## Regras gerais
@@ -19,7 +19,7 @@ TypeScript; não faz parte do bundle da aplicação.
 - **Saída estável.** Listas ordenadas (componentes por identificador, entidades por nome,
   tags por chave). O arquivo só é reescrito se o conteúdo mudou, para não provocar
   recarregamentos à toa.
-- **Só lê o que a configuração aponta**: `pastaTelas`, `mocks`, `i18n` e `planilha`. Nunca
+- **Só lê o que a configuração aponta**: `pastaTelas`, `mocks`, `i18n`, `planilha` e `produto`. Nunca
   lê a pasta do prototipador.
 - **Cabeçalho** em todo arquivo gerado: `// ARQUIVO GERADO. Não edite.`
 - Ao terminar, imprime uma linha: quantidades de componentes, entidades, tags e avisos, e o
@@ -40,7 +40,8 @@ Scripts no `package.json` (preserve opções que o `start` atual já tiver):
 }
 ```
 
-- **Modo observação:** vigia `pastaTelas`, a pasta i18n, o CSV e o arquivo de configuração.
+- **Modo observação:** vigia `pastaTelas`, a pasta i18n, o CSV, `produto/entidades.md` (ver
+  `03-dados.md`, "Modelo confirmado") e o arquivo de configuração.
   A cada alteração, espera 300ms sem novas alterações e roda uma geração completa **num
   processo filho**, para que os mocks sejam recarregados do zero.
 - Geração completa a cada alteração é suficiente para um protótipo. Só otimize se uma

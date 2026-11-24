@@ -1,0 +1,17 @@
+{
+  "name": "iclass",
+  "owner": {
+    "name": "IClass · Design"
+  },
+  "metadata": {
+    "description": "Plugins do time de design IClass."
+  },
+  "plugins": [
+    {
+      "name": "iclass-prototipacao",
+      "source": "./iclass-prototipacao",
+      "description": "Monta projetos de protótipo IClass e documenta o produto com subagentes (entidades, regras e QA).",
+      "version": "0.2.0"
+    }
+  ]
+}

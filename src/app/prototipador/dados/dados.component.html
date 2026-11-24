@@ -2,9 +2,23 @@
   <div>
     <h1 class="proto-dados__titulo">Dados</h1>
     <p class="proto-dados__resumo">
-      {{ schema.entidades.length }} entidades · {{ schema.relacionamentos.length }} relacionamentos ({{ confirmados }} confirmados pelos dados) ·
+      {{ schema.entidades.length }} entidades · {{ schema.relacionamentos.length }} relacionamentos ({{ confirmados }} confirmados) ·
       inferidos do código das telas
     </p>
+    @if (documento) {
+      <p class="proto-dados__resumo proto-dados__resumo--documento">
+        <i class="pi pi-check-circle" aria-hidden="true"></i>
+        Modelo confirmado em <code>{{ documento.arquivo }}</code>: {{ documento.entidades }} entidades,
+        {{ documento.relacionamentos }} relacionamentos
+        @if (documento.atualizadoEm) {
+          · atualizado em {{ documento.atualizadoEm }}
+        }
+        @if (documento.pendencias) {
+          · <strong>{{ documento.pendencias }} pendências</strong> aguardando resposta
+        }
+      </p>
+    }
+
   </div>
   @if (schema.entidades.length) {
     <div class="proto-dados__zoom" role="group" aria-label="Zoom">
@@ -74,8 +88,11 @@
     }
 
     <p class="proto-dados__legenda">
-      <span><span class="proto-dados__traco"></span> linha contínua: relacionamento confirmado pelos dados</span>
+      <span><span class="proto-dados__traco"></span> linha contínua: relacionamento confirmado</span>
       <span><span class="proto-dados__traco proto-dados__traco--tracejado"></span> linha tracejada: relacionamento provável</span>
+      @if (documento) {
+        <span>{{ marcaConfirmado }} confirmado em {{ documento.arquivo }} · ⚠ pendente</span>
+      }
     </p>
   </div>
 }
