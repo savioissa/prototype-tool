@@ -9,13 +9,10 @@ Coloca o prototipador num projeto Angular 17 já preparado. O código vem pronto
 `pacotes/prototipador.json` (gerado a partir do prototype-tool) e não deve ser reescrito: o
 seu trabalho é aplicar o pacote, resolver o que o script não conseguiu e validar.
 
-<<<<<<< HEAD
 O `CLAUDE.md` instalado no projeto traz as regras do prototipador e o guia de documentação de
 produto: quando o agente principal chama cada subagente do plugin e como passa a conversa
 para eles.
 
-=======
->>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
 Os scripts ficam na pasta desta skill. Chame-os com o caminho absoluto, entre aspas
 (caminhos no Windows costumam ter espaços e acentos), a partir da pasta do projeto.
 

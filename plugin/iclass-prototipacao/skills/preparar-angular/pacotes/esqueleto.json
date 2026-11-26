@@ -1,12 +1,8 @@
 {
  "formato": 1,
  "nome": "esqueleto",
- "versaoPlugin": "0.1.0",
-<<<<<<< HEAD
- "commit": null,
-=======
- "commit": "6b9e4f0+alterações",
->>>>>>> 58532fcb13a0d81eb0280e1a3330f0eb45c12c22
+ "versaoPlugin": "0.2.0",
+ "commit": "5ef70fc+alterações",
  "arquivos": [
   {
    "caminho": ".editorconfig",
