@@ -20,6 +20,11 @@ export interface Configuracao {
    * sem o campo, vale `produto/entidades.md`.
    */
   produto?: { entidades?: string };
+  /**
+   * Opcional. Ids de componentes que a árvore da área de teste mostra também na raiz, mesmo
+   * sendo usados por outros (ex.: um cadastro que é página de uma rota e aba de outra página).
+   */
+  raizesDaArvore?: string[];
 }
 
 export const ENTIDADES_PADRAO = 'produto/entidades.md';
@@ -45,6 +50,10 @@ export function lerConfiguracao(raiz: string): Configuracao {
   );
   if (faltando.length) {
     throw new Error(`${ARQUIVO_CONFIGURACAO} sem os campos: ${faltando.join(', ')}`);
+  }
+  const raizes = config.raizesDaArvore;
+  if (raizes !== undefined && !(Array.isArray(raizes) && raizes.every((id) => typeof id === 'string'))) {
+    throw new Error(`${ARQUIVO_CONFIGURACAO}: raizesDaArvore deve ser uma lista de ids de componentes`);
   }
   return config as Configuracao;
 }

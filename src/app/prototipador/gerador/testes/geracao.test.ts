@@ -63,6 +63,41 @@ describe('teste 7: arquivo com erro de sintaxe', () => {
   });
 });
 
+describe('raizesDaArvore', () => {
+  const configuracao = { ...JSON.parse(CONFIGURACAO), raizesDaArvore: ['ex-filho', 'ex-inexistente', 'ex-filho'] };
+  const raiz = projetoTemporario({
+    'prototipador.config.json': JSON.stringify(configuracao),
+    'telas/pai.component.ts': `
+      import { Component } from '@angular/core';
+      import { FilhoComponent } from './filho.component';
+      @Component({ selector: 'ex-pai', standalone: true, imports: [FilhoComponent], template: '<ex-filho />' })
+      export class PaiComponent {}
+    `,
+    'telas/filho.component.ts': `
+      import { Component } from '@angular/core';
+      @Component({ selector: 'ex-filho', standalone: true, template: '' })
+      export class FilhoComponent {}
+    `,
+  });
+  const saida = join(raiz, 'gerado');
+  const resumo = gerar(raiz, { saida });
+  const texto = readFileSync(join(saida, 'componentes.gerado.ts'), 'utf8');
+
+  it('vai para o arquivo gerado, ordenada e sem repetição', () => {
+    assert.match(texto, /export const RAIZES_DA_ARVORE: string\[\] = \[\n  "ex-filho",\n  "ex-inexistente"\n\];/);
+  });
+
+  it('o filho continua com o pai que o usa', () => {
+    assert.match(texto, /"filhos": \[\n\s+"ex-filho"\n\s+\]/);
+  });
+
+  it('id que não é componente vira aviso', () => {
+    assert.match(texto, /raizesDaArvore: \\"ex-inexistente\\" não é um componente da pasta das telas\./);
+    // 1 raiz desconhecida + 3 arquivos i18n e a planilha, que o projeto temporário não tem.
+    assert.equal(resumo.avisos, 5);
+  });
+});
+
 describe('saída', () => {
   const raiz = join(__dirname, 'exemplos');
   const saida = mkdtempSync(join(tmpdir(), 'proto-saida-'));

@@ -1,7 +1,7 @@
 import { DestroyRef, EnvironmentProviders, Injectable, Provider, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { AVISOS_DE_COMPONENTES, COMPONENTES } from '../gerado/componentes.gerado';
+import { AVISOS_DE_COMPONENTES, COMPONENTES, RAIZES_DA_ARVORE } from '../gerado/componentes.gerado';
 import type { ComponenteRegistrado } from '../modelo/tipos';
 import { Ajuste, Estado } from './ajustar';
 import { desserializar, resumir, serializar } from './valores';
@@ -43,6 +43,8 @@ export class TesteEstadoService {
 
   readonly registro: ComponenteRegistrado[] = COMPONENTES;
   readonly avisosGerais: string[] = AVISOS_DE_COMPONENTES;
+  /** Componentes que a árvore mostra também na raiz (`raizesDaArvore` no prototipador.config.json). */
+  readonly raizesDaArvore: string[] = RAIZES_DA_ARVORE;
 
   readonly ajustes = signal(new Map<string, AjusteCarregado>());
   readonly ajustesProntos = signal(false);

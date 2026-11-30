@@ -30,6 +30,10 @@ comporta, incluindo com dados de tamanho mínimo e máximo.
 ## Lista de componentes
 
 - Fonte: o registro de componentes gerado (`05-gerador.md`).
+- Árvore: na raiz ficam os componentes que nenhum outro usa (as páginas) e os listados em
+  `raizesDaArvore` no `prototipador.config.json`; abaixo de cada um, os componentes que ele usa
+  no template. Um componente usado por vários aparece sob cada pai, e também na raiz se estiver
+  na lista.
 - Alternador **Tela atual · Todos**. "Tela atual" (padrão) mostra só os componentes da tela
   atual; "Todos" mostra todos os componentes da pasta das telas.
 - Agrupamento: pelo `grupo` do arquivo de ajuste; sem ajuste, pela pasta do componente

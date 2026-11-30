@@ -34,9 +34,13 @@ export class ListaComponent {
     const registro = this.estado.registro;
     const porId = new Map(registro.map((componente) => [componente.id, componente]));
 
-    // Raízes: os componentes que nenhum outro usa (as páginas); os que só existem em ciclos entram também.
+    // Raízes: os componentes que nenhum outro usa (as páginas) e os pedidos em `raizesDaArvore`, mesmo
+    // sendo usados por outros (continuam também sob cada pai); os que só existem em ciclos entram também.
     const usados = new Set(registro.flatMap((componente) => componente.filhos));
-    const ids = registro.filter((componente) => !usados.has(componente.id)).map((componente) => componente.id);
+    const extras = new Set(this.estado.raizesDaArvore);
+    const ids = registro
+      .filter((componente) => !usados.has(componente.id) || extras.has(componente.id))
+      .map((componente) => componente.id);
     const alcancados = new Set<string>();
     const marcar = (id: string) => {
       if (!alcancados.has(id)) {

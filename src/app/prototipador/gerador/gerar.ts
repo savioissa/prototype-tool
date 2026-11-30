@@ -52,6 +52,16 @@ export function gerar(raiz: string, opcoes: OpcoesDeGeracao = {}): Resumo {
     leitura = { componentes: [], templates: [], avisos: [falha('os componentes', erro)] };
   }
 
+  // Raízes extras da árvore da área de teste: um id que não é componente das telas vira aviso.
+  const raizesDaArvore = [...new Set(configuracao.raizesDaArvore ?? [])];
+  const idsLidos = new Set(leitura.componentes.map((componente) => componente.id));
+  const avisosDeComponentes = [
+    ...leitura.avisos,
+    ...raizesDaArvore
+      .filter((id) => !idsLidos.has(id))
+      .map((id) => `raizesDaArvore: "${id}" não é um componente da pasta das telas.`),
+  ];
+
   let schema: SchemaGerado;
   try {
     schema = lerDados(raiz, configuracao, telas);
@@ -73,7 +83,7 @@ export function gerar(raiz: string, opcoes: OpcoesDeGeracao = {}): Resumo {
   }
 
   const arquivos: [string, string][] = [
-    ['componentes.gerado.ts', textoDosComponentes(leitura.componentes, leitura.avisos, raiz, saida, modelo)],
+    ['componentes.gerado.ts', textoDosComponentes(leitura.componentes, avisosDeComponentes, raiz, saida, modelo, raizesDaArvore)],
     ['schema.gerado.ts', textoDoSchema(schema, saida, modelo)],
     ['tags.gerado.ts', textoDasTags(tags, saida, modelo)],
   ];
@@ -81,7 +91,7 @@ export function gerar(raiz: string, opcoes: OpcoesDeGeracao = {}): Resumo {
 
   // Um arquivo com erro aparece nos avisos de componentes e de dados; conta uma vez só.
   const avisos = new Set([
-    ...leitura.avisos,
+    ...avisosDeComponentes,
     ...leitura.componentes.flatMap((componente) => componente.avisos.map((aviso) => `${componente.id}: ${aviso}`)),
     ...schema.avisos,
     ...tags.avisos,

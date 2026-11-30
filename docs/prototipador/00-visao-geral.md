@@ -81,6 +81,7 @@ projeto real. O gerador lê esse arquivo; nenhum caminho fica fixo no código.
 | `planilha.colunaChave` | Nome do cabeçalho da coluna que contém a chave da tag |
 | `planilha.origem` | Opcional. Caminho da planilha exportada; `npm run proto:planilha` (e o `npm start`) copia de lá para `planilha.arquivo` |
 | `produto.entidades` | Opcional. Modelo de entidades confirmado, mantido pelos agentes; padrão `produto/entidades.md` (ver `03-dados.md`) |
+| `raizesDaArvore` | Opcional. Ids de componentes (ex.: `["app-filial-register"]`) que a árvore da área de teste mostra também na raiz, mesmo usados por outros componentes (ver `02-area-de-teste.md`) |
 
 Os valores acima são as premissas iniciais. Na fase 0 você confere cada um contra o projeto
 real e corrige o arquivo.

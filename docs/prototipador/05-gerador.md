@@ -7,7 +7,7 @@ TypeScript; não faz parte do bundle da aplicação.
 
 | Arquivo gerado | Conteúdo | Usado por |
 |---|---|---|
-| `gerado/componentes.gerado.ts` | Registro de componentes: inputs, outputs, filhos, importação | Área de teste; cálculo da tela atual |
+| `gerado/componentes.gerado.ts` | Registro de componentes: inputs, outputs, filhos, importação; raízes extras da árvore (`raizesDaArvore` da configuração) | Área de teste; cálculo da tela atual |
 | `gerado/schema.gerado.ts` | Entidades, atributos e relacionamentos inferidos, mesclados com `produto/entidades.md` quando existe | Dados |
 | `gerado/tags.gerado.ts` | Tags usadas, textos, status e contextos | Traduções |
 

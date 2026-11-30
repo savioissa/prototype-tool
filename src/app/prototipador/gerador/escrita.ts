@@ -30,6 +30,8 @@ export function textoDosComponentes(
   raiz: string,
   saida: string,
   modelo: string,
+  /** Ids que a árvore da área de teste mostra também na raiz (`raizesDaArvore`). */
+  raizesDaArvore: string[] = [],
 ): string {
   // As funções `carregar` e `ajuste` entram por marcadores, trocados por código depois do JSON.
   const codigo = new Map<string, string>();
@@ -55,6 +57,7 @@ export function textoDosComponentes(
     CABECALHO +
     `import type { ComponenteRegistrado } from '${caminhoDeImport(saida, modelo)}';\n\n` +
     `export const AVISOS_DE_COMPONENTES: string[] = ${JSON.stringify(avisos, null, 2)};\n\n` +
+    `export const RAIZES_DA_ARVORE: string[] = ${JSON.stringify([...raizesDaArvore].sort(), null, 2)};\n\n` +
     `export const COMPONENTES: ComponenteRegistrado[] = ${lista};\n`
   );
 }
